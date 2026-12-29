@@ -775,6 +775,62 @@ html[data-theme="dark"] .btn-primary:hover {
   background: var(--fl-accent-wash);
 }
 
+/* Compact Trajectory Strip */
+.trajectory-strip {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--fl-radius-lg);
+  border: 1px solid var(--fl-border);
+  background: var(--fl-bg-subtle);
+}
+
+.traj-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--fl-radius-md);
+  background: var(--fl-bg-surface);
+  border: 1px solid var(--fl-border-subtle);
+}
+
+.traj-node-active {
+  border-color: var(--fl-border-accent);
+  box-shadow: inset 3px 0 0 var(--fl-accent);
+}
+
+.traj-k {
+  font-family: var(--fl-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fl-text-accent);
+}
+
+.traj-node strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fl-text-primary);
+}
+
+.traj-sub {
+  font-size: 12.5px;
+  color: var(--fl-text-secondary);
+}
+
+.traj-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fl-font-mono);
+  font-size: 16px;
+  color: var(--fl-text-muted);
+}
+
 /* Connect grid */
 .connect-grid {
   display: grid;
@@ -1006,8 +1062,14 @@ a.connect-item:hover {
   .grid-2,
   .grid-3,
   .connect-grid,
-  .product-card {
+  .product-card,
+  .trajectory-strip {
     grid-template-columns: 1fr;
+  }
+
+  .traj-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
   }
 }
 
