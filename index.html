@@ -1,60 +1,521 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>风柳骑士 | 个人博客</title>
-  <meta name="description" content="liukang 的个人博客，记录技术、AI实践与成长思考。" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <title>风柳骑士 · Fengliu — AI 增长、企业级 AI 交付与知识可视化</title>
+  <meta name="description" content="风柳骑士（Fengliu）：前新华三数通知识库算法、前亚康集团 AI 产品经理。专注用 AI 帮企业拿结果（AI 增长与 AI 外呼），算法工程师导师，记录 AI 创业、获客与变现的真实过程。" />
+  <meta name="author" content="风柳骑士 (Fengliu)" />
+  <link rel="canonical" href="https://liukaiyang11.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="风柳骑士 · Fengliu" />
+  <meta property="og:title" content="风柳骑士 · Fengliu — 把「AI 能力」变成「收入」" />
+  <meta property="og:description" content="算法出身，做过产品，专注用 AI 帮企业拿结果（获客 + 转化）。FDE 企业级 AI 交付专著、JEV 决策模型深度研究与自研 AI 工具总入口。" />
+  <meta property="og:url" content="https://liukaiyang11.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@KailiuY55548" />
+  <meta name="twitter:title" content="风柳骑士 · Fengliu" />
+  <meta name="twitter:description" content="Turning AI capability into measurable business revenue. Knowledge visualization handbooks & self-built AI tools." />
+
+  <!-- Theme bootstrap (prevent FOUC) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('fl-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./assets/fengliu-tokens.css" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+
+  <!-- Structured Data (SEO & GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://liukaiyang11.github.io/#person",
+        "name": "风柳骑士",
+        "alternateName": ["Fengliu", "Kaiyang Liu"],
+        "url": "https://liukaiyang11.github.io/",
+        "email": "mailto:yangkailiu9@gmail.com",
+        "jobTitle": "AI Growth & Product Practitioner / Algorithm Engineer Mentor",
+        "description": "前新华三数通知识库算法、前亚康集团 AI 产品经理。专注 AI 增长与 AI 外呼，用 AI 帮企业拿结果（获客 + 转化），同时担任算法工程师导师。",
+        "sameAs": [
+          "https://github.com/liukaiyang11",
+          "https://www.zhihu.com/people/pi-pi-kai-9-84",
+          "https://www.xiaohongshu.com/user/profile/619e09ae000000001000d96a",
+          "https://x.com/KailiuY55548"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://liukaiyang11.github.io/#website",
+        "name": "风柳骑士 · Fengliu",
+        "url": "https://liukaiyang11.github.io/",
+        "inLanguage": ["zh-CN", "en"],
+        "publisher": {
+          "@id": "https://liukaiyang11.github.io/#person"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="index.html">风柳骑士</a>
-      <nav>
-        <a href="index.html">首页</a>
-        <a href="zhihu/index.html">知乎文章</a>
-        <a href="about.html">关于我</a>
+  <!-- Scroll progress rail -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="风柳骑士 Fengliu Home">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="mark-light" src="./assets/brand-mark-light.svg" alt="" width="26" height="26" />
+          <img class="mark-dark" src="./assets/brand-mark-dark.svg" alt="" width="26" height="26" />
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand.name">风柳骑士</strong>
+          <span class="brand-sub">FENGLIU</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#works" data-section="works" data-i18n="nav.works">专著</a>
+        <a href="#products" data-section="products" data-i18n="nav.products">产品</a>
+        <a href="#path" data-section="path" data-i18n="nav.path">路径</a>
+        <a href="#connect" data-section="connect" data-i18n="nav.connect">联系</a>
       </nav>
+
+      <div class="controls">
+        <button id="cmdTrigger" class="ctrl-btn cmd-pill" type="button" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">
+          <span class="lang-zh">EN</span>
+          <span class="lang-en">中文</span>
+        </button>
+        <button id="themeToggle" class="ctrl-btn icon-btn" type="button" aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero card">
-      <h1>你好，我是 liukang</h1>
-      <p>这里是我的个人博客，主要分享：开发环境实践、AI 工程测评、以及日常成长记录。</p>
-      <div class="hero-links">
-        <a class="btn" href="zhihu/index.html">查看知乎文章分类</a>
-        <a class="btn btn-light" href="articles/index.html">查看全部文章</a>
+  <!-- Hero with Interactive Precision Field Canvas -->
+  <section id="top" class="hero-stage">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="status-pill reveal" style="--delay: 0ms">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">ACTIVE · AI 增长 &amp; AI 外呼实战中</span>
+          </div>
+
+          <h1 class="hero-title reveal" style="--delay: 60ms">
+            <span data-i18n="hero.headline1">用 AI 帮企业拿结果，</span><br />
+            <span class="hero-accent-line" data-i18n="hero.headline2">把「AI 能力」变成「收入」。</span>
+          </h1>
+
+          <p class="hero-lead reveal" style="--delay: 120ms" data-i18n="hero.lead">
+            算法出身，做过产品，现在专注 AI 增长与 AI 外呼（获客 + 转化）；同时担任算法工程师导师，践行「AI + 职业教育 + 增长变现」的一体化路径，记录 AI 创业、获客与变现的真实过程。
+          </p>
+
+          <div class="hero-actions reveal" style="--delay: 180ms">
+            <a class="btn btn-primary" href="#works">
+              <span data-i18n="hero.ctaPrimary">浏览核心作品</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/liukaiyang11" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://www.zhihu.com/people/pi-pi-kai-9-84" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="social.zhihu">知乎</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://www.xiaohongshu.com/user/profile/619e09ae000000001000d96a" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="social.xhs">小红书</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Precision Identity Telemetry Card -->
+        <aside class="hero-emblem reveal" style="--delay: 140ms" aria-label="Brand identity console">
+          <div class="emblem-card spotlight-card">
+            <div class="emblem-top">
+              <div class="emblem-icon-wrap">
+                <img class="emblem-icon" src="./assets/app-icon.svg" alt="风柳骑士几何品牌标" width="56" height="56" />
+                <span class="emblem-ring" aria-hidden="true"></span>
+              </div>
+              <div class="emblem-meta">
+                <div class="emblem-name" data-i18n="emblem.name">风柳骑士 · Fengliu</div>
+                <div class="emblem-role" data-i18n="emblem.role">前新华三 &amp; 亚康集团 AI 算法产品</div>
+              </div>
+            </div>
+
+            <!-- Live Value Flow Schematic -->
+            <div class="flow-strip" aria-hidden="true">
+              <svg viewBox="0 0 320 56" width="100%" height="56" fill="none">
+                <line x1="36" y1="24" x2="284" y2="24" stroke="var(--fl-border-strong)" stroke-width="1" stroke-dasharray="3 3" />
+                <path class="flow-beam" d="M36 24 H284" stroke="var(--fl-accent)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="36" cy="24" r="5" fill="var(--fl-bg-surface)" stroke="var(--fl-text-primary)" stroke-width="1.75" />
+                <circle cx="160" cy="24" r="5" fill="var(--fl-bg-surface)" stroke="var(--fl-text-primary)" stroke-width="1.75" />
+                <circle cx="284" cy="24" r="6" fill="var(--fl-accent)" />
+                <circle class="node-ping" cx="284" cy="24" r="10" stroke="var(--fl-accent)" stroke-width="1.2" opacity="0.5" />
+                <text x="36" y="46" text-anchor="middle" fill="var(--fl-text-muted)" font-family="var(--fl-font-mono)" font-size="9.5" letter-spacing="0.06em">ALGO</text>
+                <text x="160" y="46" text-anchor="middle" fill="var(--fl-text-muted)" font-family="var(--fl-font-mono)" font-size="9.5" letter-spacing="0.06em">PRODUCT</text>
+                <text x="284" y="46" text-anchor="middle" fill="var(--fl-text-accent)" font-family="var(--fl-font-mono)" font-size="9.5" font-weight="700" letter-spacing="0.06em">REVENUE</text>
+              </svg>
+            </div>
+
+            <ul class="credential-list">
+              <li><span class="cred-idx">01</span><span data-i18n="cred.1">新华三 · 数通知识库算法</span></li>
+              <li><span class="cred-idx">02</span><span data-i18n="cred.2">亚康集团 · AI 产品经理</span></li>
+              <li><span class="cred-idx">03</span><span data-i18n="cred.3">AI 增长 &amp; AI 外呼实战</span></li>
+              <li><span class="cred-idx">04</span><span data-i18n="cred.4">算法工程师导师</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Domain Ticker -->
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+      <span>FDE ENTERPRISE AI DELIVERY</span><i>/</i>
+      <span>AI OUTBOUND CALLING</span><i>/</i>
+      <span>AI GROWTH &amp; CONVERSION</span><i>/</i>
+      <span>KNOWLEDGE VISUALIZATION</span><i>/</i>
+      <span>DECISION MODELS · JEV</span><i>/</i>
+      <span>ALGORITHM MENTORING</span><i>/</i>
+      <span>ZERO-DEPENDENCY TOOLS</span><i>/</i>
+      <span>FDE ENTERPRISE AI DELIVERY</span><i>/</i>
+      <span>AI OUTBOUND CALLING</span><i>/</i>
+      <span>AI GROWTH &amp; CONVERSION</span><i>/</i>
+      <span>KNOWLEDGE VISUALIZATION</span><i>/</i>
+      <span>DECISION MODELS · JEV</span><i>/</i>
+      <span>ALGORITHM MENTORING</span><i>/</i>
+      <span>ZERO-DEPENDENCY TOOLS</span><i>/</i>
+    </div>
+  </div>
+
+  <main class="container main-frame">
+    <!-- Section 01: Knowledge Visualization -->
+    <section id="works" class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">01 // KNOWLEDGE VISUALIZATION</span>
+          <h2 class="section-title" data-i18n="works.title">知识可视化专著</h2>
+        </div>
+        <p class="section-desc" data-i18n="works.desc">把复杂的企业级 AI 交付与决策模型原理，沉淀为结构化长文与可交互图谱。</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- FDE Card -->
+        <article class="card work-card spotlight-card reveal" style="--delay: 60ms">
+          <div class="schematic-box" aria-hidden="true">
+            <svg viewBox="0 0 420 118" width="100%" height="118" fill="none">
+              <defs>
+                <pattern id="gridFde" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--fl-border-subtle)" stroke-width="0.75" />
+                </pattern>
+              </defs>
+              <rect width="420" height="118" fill="url(#gridFde)" />
+              <!-- Pipeline boxes -->
+              <rect x="24" y="40" width="76" height="36" rx="4" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+              <text x="62" y="62" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="10">01 ALIGN</text>
+
+              <rect x="132" y="40" width="76" height="36" rx="4" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+              <text x="170" y="62" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="10">02 BUILD</text>
+
+              <rect x="240" y="40" width="66" height="36" rx="4" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+              <text x="273" y="62" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="10">03 EVAL</text>
+
+              <rect x="334" y="40" width="64" height="36" rx="4" fill="var(--fl-accent-wash)" stroke="var(--fl-accent)" stroke-width="1.4" />
+              <text x="366" y="62" text-anchor="middle" fill="var(--fl-text-accent)" font-family="var(--fl-font-mono)" font-size="10" font-weight="700">ROI</text>
+
+              <!-- Animated connectors -->
+              <path d="M100 58 H132 M208 58 H240 M306 58 H334" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+              <path class="svg-pulse-line" d="M100 58 H334" stroke="var(--fl-accent)" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Feedback loop -->
+              <path d="M273 76 V96 H170 V76" stroke="var(--fl-text-muted)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="221" y="108" text-anchor="middle" fill="var(--fl-text-muted)" font-family="var(--fl-font-mono)" font-size="8.5" letter-spacing="0.08em">CLOSED-LOOP DELIVERY (01–08)</text>
+            </svg>
+          </div>
+
+          <div class="card-top">
+            <span class="badge" data-i18n="works.fde.badge">8 篇连载</span>
+            <span class="card-code">FDE_fengliu</span>
+          </div>
+          <h3 class="card-title" data-i18n="works.fde.title">FDE 企业级 AI 交付实战专著（01–08）</h3>
+          <p class="card-body" data-i18n="works.fde.desc">
+            系统拆解前线部署工程师（Forward-Deployed Engineer）在企业级 AI 交付中的实战方法论：需求对齐、系统架构、数据闭环与商业变现，配以全套知识可视化图表。
+          </p>
+          <div class="card-links">
+            <a class="link-primary" href="https://liukaiyang11.github.io/FDE_fengliu/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="action.readOnline">在线阅读</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="link-muted" href="https://github.com/liukaiyang11/FDE_fengliu" target="_blank" rel="noopener noreferrer" data-i18n="action.source">GitHub 源码</a>
+          </div>
+        </article>
+
+        <!-- JEV Card -->
+        <article class="card work-card spotlight-card reveal" style="--delay: 140ms">
+          <div class="schematic-box" aria-hidden="true">
+            <svg viewBox="0 0 420 118" width="100%" height="118" fill="none">
+              <defs>
+                <pattern id="gridJev" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--fl-border-subtle)" stroke-width="0.75" />
+                </pattern>
+              </defs>
+              <rect width="420" height="118" fill="url(#gridJev)" />
+              <!-- Axes -->
+              <path d="M36 96 H388 M36 96 V18" stroke="var(--fl-border-strong)" stroke-width="1.1" />
+              <!-- Utility / Decision Curve -->
+              <path d="M36 90 C 96 86, 134 32, 206 38 C 276 44, 314 78, 384 26" stroke="var(--fl-text-primary)" stroke-width="1.6" stroke-opacity="0.45" />
+              <path class="svg-wave-line" d="M36 90 C 96 86, 134 32, 206 38 C 276 44, 314 78, 384 26" stroke="var(--fl-accent)" stroke-width="2" stroke-linecap="round" />
+              <!-- Optimal decision markers -->
+              <line x1="206" y1="38" x2="206" y2="96" stroke="var(--fl-accent)" stroke-width="1" stroke-dasharray="3 3" />
+              <circle cx="206" cy="38" r="4.5" fill="var(--fl-accent)" />
+              <circle class="node-ping" cx="206" cy="38" r="9" stroke="var(--fl-accent)" stroke-width="1.2" opacity="0.55" />
+              <circle cx="384" cy="26" r="3.5" fill="var(--fl-text-primary)" />
+              <text x="218" y="33" fill="var(--fl-text-accent)" font-family="var(--fl-font-mono)" font-size="9.5" font-weight="700">E[U(a|s)]</text>
+              <text x="384" y="110" text-anchor="end" fill="var(--fl-text-muted)" font-family="var(--fl-font-mono)" font-size="8.5" letter-spacing="0.08em">DECISION POLICY SPACE · JEV</text>
+            </svg>
+          </div>
+
+          <div class="card-top">
+            <span class="badge" data-i18n="works.jev.badge">深度研究手册</span>
+            <span class="card-code">JEV_fengliu</span>
+          </div>
+          <h3 class="card-title" data-i18n="works.jev.title">AI 决策模型深度研究（JEV Handbook）</h3>
+          <p class="card-body" data-i18n="works.jev.desc">
+            聚焦 AI 决策模型底层原理与工程落地的深度技术手册，包含双层目录、数学推导、架构对比与交互式知识可视化模块。
+          </p>
+          <div class="card-links">
+            <a class="link-primary" href="https://liukaiyang11.github.io/JEV_fengliu/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="action.readOnline">在线阅读</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="link-muted" href="https://github.com/liukaiyang11/JEV_fengliu" target="_blank" rel="noopener noreferrer" data-i18n="action.source">GitHub 源码</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section>
-      <h2>最新文章</h2>
+    <!-- Section 02: Products -->
+    <section id="products" class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">02 // SELF-BUILT PRODUCTS</span>
+          <h2 class="section-title" data-i18n="products.title">自研产品与工具</h2>
+        </div>
+        <p class="section-desc" data-i18n="products.desc">围绕日常 AI 深度研究与知识沉淀场景打造的轻量化效率工具。</p>
+      </div>
+
+      <article class="card product-card spotlight-card reveal" style="--delay: 80ms">
+        <div class="product-visual" aria-hidden="true">
+          <svg viewBox="0 0 280 156" width="100%" height="156" fill="none">
+            <defs>
+              <pattern id="gridCte" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--fl-border-subtle)" stroke-width="0.75" />
+              </pattern>
+            </defs>
+            <rect width="280" height="156" rx="6" fill="url(#gridCte)" />
+            <!-- Input Turn -->
+            <rect x="18" y="48" width="66" height="60" rx="4" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+            <line x1="28" y1="64" x2="72" y2="64" stroke="var(--fl-text-primary)" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="28" y1="76" x2="64" y2="76" stroke="var(--fl-text-muted)" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="28" y1="88" x2="58" y2="88" stroke="var(--fl-text-muted)" stroke-width="1.3" stroke-linecap="round" />
+            <text x="51" y="124" text-anchor="middle" fill="var(--fl-text-muted)" font-family="var(--fl-font-mono)" font-size="8.5">TURN</text>
+
+            <!-- Fan out -->
+            <path d="M84 78 H118 M118 36 V120 M118 36 H140 M118 78 H140 M118 120 H140" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+            <path class="svg-pulse-short" d="M84 78 H140" stroke="var(--fl-accent)" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Extracted assets -->
+            <rect x="140" y="22" width="52" height="28" rx="3" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.1" />
+            <text x="166" y="40" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="9.5">.MD</text>
+
+            <rect x="140" y="64" width="52" height="28" rx="3" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.1" />
+            <text x="166" y="82" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="9.5">SVG</text>
+
+            <rect x="140" y="106" width="52" height="28" rx="3" fill="var(--fl-bg-surface)" stroke="var(--fl-border-strong)" stroke-width="1.1" />
+            <text x="166" y="124" text-anchor="middle" fill="var(--fl-text-primary)" font-family="var(--fl-font-mono)" font-size="9.5">DIL</text>
+
+            <!-- Merge to ZIP -->
+            <path d="M192 36 H206 V120 H192 M206 78 H218" stroke="var(--fl-border-strong)" stroke-width="1.2" />
+            <rect x="218" y="54" width="46" height="48" rx="4" fill="var(--fl-accent-wash)" stroke="var(--fl-accent)" stroke-width="1.5" />
+            <text x="241" y="82" text-anchor="middle" fill="var(--fl-text-accent)" font-family="var(--fl-font-mono)" font-size="10" font-weight="700">.ZIP</text>
+          </svg>
+        </div>
+
+        <div class="product-main">
+          <div class="card-top">
+            <span class="badge badge-accent" data-i18n="products.cte.badge">Chrome / Edge 扩展</span>
+            <span class="card-code">fengliu-chatgpt-exporter</span>
+          </div>
+          <h3 class="card-title">ChatGPT Turn Exporter</h3>
+          <p class="card-body" data-i18n="products.cte.desc">
+            零依赖 Chrome / Edge MV3 浏览器扩展。支持一键将单轮 ChatGPT 对话无损导出为干净的 Markdown、本地化 SVG/PNG 图表与 DIL 交互组件，并打包为离线 ZIP 归档。
+          </p>
+          <div class="product-actions">
+            <a class="btn btn-primary" href="https://liukaiyang11.github.io/fengliu-chatgpt-exporter-site/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="action.productSite">访问产品官网</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/liukaiyang11/fengliu-chatgpt-exporter" target="_blank" rel="noopener noreferrer" data-i18n="action.source">GitHub 源码</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 03: Path -->
+    <section id="path" class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">03 // BACKGROUND &amp; PATH</span>
+          <h2 class="section-title" data-i18n="path.title">履历与一体化路径</h2>
+        </div>
+        <p class="section-desc" data-i18n="path.desc">从算法研发到产品实战，再到用 AI 帮企业直接拿结果。</p>
+      </div>
+
       <div class="grid-3">
-        <article class="card">
-          <h3><a href="articles/docker-network-wsl.html">国内使用 Docker 网络限制解决方法</a></h3>
-          <p>WSL + Docker + 代理配置的实战总结。</p>
-          <span class="tag">开发环境</span>
+        <article class="card path-card spotlight-card reveal" style="--delay: 40ms">
+          <div class="path-head">
+            <span class="step-num">01</span>
+            <span class="path-tag">ALGO</span>
+          </div>
+          <h3 class="card-title" data-i18n="path.s1.title">算法底座 · 新华三</h3>
+          <p class="card-body" data-i18n="path.s1.desc">
+            曾在新华三负责数通知识库算法研发，深入复杂行业文档检索、知识构建与工程化落地，建立扎实的算法与系统工程底盘。
+          </p>
         </article>
-        <article class="card">
-          <h3><a href="articles/local-llm-evaluation.html">本地大模型部署与 OTN 场景测评</a></h3>
-          <p>从部署到选型，结合真实业务场景做模型评估。</p>
-          <span class="tag">AI工程</span>
+
+        <article class="card path-card spotlight-card reveal" style="--delay: 100ms">
+          <div class="path-head">
+            <span class="step-num">02</span>
+            <span class="path-tag">PRODUCT</span>
+          </div>
+          <h3 class="card-title" data-i18n="path.s2.title">产品实战 · 亚康集团</h3>
+          <p class="card-body" data-i18n="path.s2.desc">
+            在运维上市公司亚康集团担任 AI 产品经理，完成从“技术视角”到“客户价值与商业交付视角”的跨越。
+          </p>
         </article>
-        <article class="card">
-          <h3><a href="articles/daily-log.html">日常记录：学习与实践片段</a></h3>
-          <p>一些过程记录、截图与阶段性复盘。</p>
-          <span class="tag">日常</span>
+
+        <article class="card path-card spotlight-card reveal" style="--delay: 160ms">
+          <div class="path-head">
+            <span class="step-num">03</span>
+            <span class="path-tag path-tag-accent">REVENUE</span>
+          </div>
+          <h3 class="card-title" data-i18n="path.s3.title">增长变现 &amp; 职业教育</h3>
+          <p class="card-body" data-i18n="path.s3.desc">
+            当前专注 AI 增长与 AI 外呼，帮企业把 AI 能力转化为真实收入；同时担任算法工程师导师，推进「AI + 职业教育 + 增长变现」一体化路径。
+          </p>
         </article>
+      </div>
+    </section>
+
+    <!-- Section 04: Connect -->
+    <section id="connect" class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">04 // CONNECT</span>
+          <h2 class="section-title" data-i18n="connect.title">关注与联系</h2>
+        </div>
+        <p class="section-desc" data-i18n="connect.desc">欢迎交流企业 AI 增长、AI 外呼落地、算法职业发展或开源合作。</p>
+      </div>
+
+      <div class="connect-grid reveal" style="--delay: 60ms">
+        <a class="connect-item spotlight-card" href="https://www.zhihu.com/people/pi-pi-kai-9-84" target="_blank" rel="noopener noreferrer">
+          <div class="connect-row">
+            <span class="connect-label" data-i18n="social.zhihu">知乎</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <span class="connect-value">pi-pi-kai-9-84</span>
+        </a>
+
+        <a class="connect-item spotlight-card" href="https://www.xiaohongshu.com/user/profile/619e09ae000000001000d96a" target="_blank" rel="noopener noreferrer">
+          <div class="connect-row">
+            <span class="connect-label" data-i18n="social.xhs">小红书</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <span class="connect-value" data-i18n="connect.xhsVal">风柳骑士主页</span>
+        </a>
+
+        <a class="connect-item spotlight-card" href="https://x.com/KailiuY55548" target="_blank" rel="noopener noreferrer">
+          <div class="connect-row">
+            <span class="connect-label">X (Twitter)</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <span class="connect-value">@KailiuY55548</span>
+        </a>
+
+        <a class="connect-item spotlight-card" href="https://github.com/liukaiyang11" target="_blank" rel="noopener noreferrer">
+          <div class="connect-row">
+            <span class="connect-label">GitHub</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </div>
+          <span class="connect-value">github.com/liukaiyang11</span>
+        </a>
+
+        <div class="connect-item connect-email spotlight-card">
+          <div>
+            <span class="connect-label" data-i18n="social.email">邮箱</span>
+            <a class="connect-value" href="mailto:yangkailiu9@gmail.com">yangkailiu9@gmail.com</a>
+          </div>
+          <button id="copyEmailBtn" class="ctrl-btn" type="button" data-i18n="action.copy">复制</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 风柳骑士 · Hosted on GitHub Pages</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 <span data-i18n="brand.full">风柳骑士 · Fengliu</span></p>
+      <p class="footer-note">Warm Paper Editorial × Precision Engineering · Press ⌘K</p>
     </div>
   </footer>
+
+  <!-- Command Palette (⌘K) -->
+  <div id="cmdModal" class="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input id="cmdInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索作品、社交链接或切换主题/语言..." />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/portal.js"></script>
 </body>
 </html>

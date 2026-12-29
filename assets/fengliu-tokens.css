@@ -1,0 +1,133 @@
+/* ==========================================================================
+   风柳骑士 · Fengliu Design System — Core Tokens (v1.0)
+   Warm Paper Editorial × Precision Engineering UI
+   Drop directly into any Web / React / Vue / Next.js / Tailwind project.
+   ========================================================================== */
+
+:root {
+  /* 1. Brand Core (Locked across Articles, Websites & Products) */
+  --fl-navy: #172B3A;
+  --fl-paper: #F5F4EF;
+  --fl-orange: #D96C37;
+  --fl-gray: #56616C;
+
+  /* 2. Surface Ladder (Light Mode) */
+  --fl-bg-canvas: #F5F4EF;      /* Main app / page canvas (warm paper, never pure #FFF) */
+  --fl-bg-surface: #FAF9F6;     /* Elevated cards, panels, modals, popovers */
+  --fl-bg-subtle: #ECEAE2;      /* Sidebar wash, recessed inputs, table stripe, hover bg */
+  --fl-bg-inset: #E4E1D7;       /* Active/pressed recessed state, code inline wash */
+  --fl-bg-inverse: #172B3A;     /* Primary CTA button, dark terminal, dark tooltip */
+
+  /* 3. Text Hierarchy */
+  --fl-text-primary: #172B3A;
+  --fl-text-secondary: #56616C;
+  --fl-text-muted: #76808A;
+  --fl-text-inverse: #F5F4EF;
+  --fl-text-accent: #D96C37;
+
+  /* 4. Borders & Dividers */
+  --fl-border: rgba(23, 43, 58, 0.16);
+  --fl-border-strong: rgba(23, 43, 58, 0.32);
+  --fl-border-subtle: rgba(23, 43, 58, 0.09);
+  --fl-border-accent: #D96C37;
+
+  /* 5. Interactive Accents */
+  --fl-accent: #D96C37;
+  --fl-accent-hover: #C25A28;
+  --fl-accent-wash: rgba(217, 108, 55, 0.10);
+  --fl-accent-ring: rgba(217, 108, 55, 0.35);
+
+  /* 6. Controlled Semantic Status (Warm, Low-Saturation — Badges/Toasts/Logs ONLY) */
+  --fl-success: #2F6F5E;
+  --fl-success-wash: rgba(47, 111, 94, 0.11);
+  --fl-warning: #B87B1E;
+  --fl-warning-wash: rgba(184, 123, 30, 0.12);
+  --fl-danger: #B84233;
+  --fl-danger-wash: rgba(184, 66, 51, 0.11);
+  --fl-info: #36688D;
+  --fl-info-wash: rgba(54, 104, 141, 0.11);
+
+  /* 7. Typography */
+  --fl-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fl-font-serif: "Songti SC", STSong, "Noto Serif CJK SC", Georgia, serif;
+  --fl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "JetBrains Mono", monospace;
+
+  /* 8. Geometry & Elevation (Crisp, Editorial-Engineering — avoid bubbly pill radii) */
+  --fl-radius-xs: 3px;
+  --fl-radius-sm: 4px;
+  --fl-radius-md: 6px;
+  --fl-radius-lg: 8px;
+  --fl-shadow-sm: 0 1px 2px rgba(23, 43, 58, 0.06);
+  --fl-shadow-md: 0 6px 20px rgba(23, 43, 58, 0.09);
+  --fl-shadow-lg: 0 16px 40px rgba(23, 43, 58, 0.14);
+
+  /* 9. Motion */
+  --fl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fl-dur-fast: 140ms;
+  --fl-dur-base: 200ms;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"],
+.dark {
+  /* Brand Core (Dark-adapted) */
+  --fl-navy: #E8E6DF;
+  --fl-paper: #0F141B;
+  --fl-orange: #E8824D;
+  --fl-gray: #98A4B3;
+
+  /* Surface Ladder (Dark Mode — aligned with JEV dark palette) */
+  --fl-bg-canvas: #0F141B;
+  --fl-bg-surface: #141B24;
+  --fl-bg-subtle: #1B2533;
+  --fl-bg-inset: #0B1016;
+  --fl-bg-inverse: #223042;
+
+  /* Text Hierarchy */
+  --fl-text-primary: #E8E6DF;
+  --fl-text-secondary: #98A4B3;
+  --fl-text-muted: #6C7887;
+  --fl-text-inverse: #0F141B;
+  --fl-text-accent: #E8824D;
+
+  /* Borders & Dividers */
+  --fl-border: rgba(232, 230, 223, 0.14);
+  --fl-border-strong: rgba(232, 230, 223, 0.26);
+  --fl-border-subtle: rgba(232, 230, 223, 0.07);
+  --fl-border-accent: #E8824D;
+
+  /* Interactive Accents */
+  --fl-accent: #E8824D;
+  --fl-accent-hover: #F09362;
+  --fl-accent-wash: rgba(232, 130, 77, 0.15);
+  --fl-accent-ring: rgba(232, 130, 77, 0.40);
+
+  /* Controlled Semantic Status (Dark Mode) */
+  --fl-success: #4EA38B;
+  --fl-success-wash: rgba(78, 163, 139, 0.16);
+  --fl-warning: #E0A44A;
+  --fl-warning-wash: rgba(224, 164, 74, 0.16);
+  --fl-danger: #DF6A5A;
+  --fl-danger-wash: rgba(223, 106, 90, 0.16);
+  --fl-info: #629BC4;
+  --fl-info-wash: rgba(98, 155, 196, 0.16);
+
+  --fl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --fl-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --fl-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.60);
+
+  color-scheme: dark;
+}
+
+/* Recommended global numeric & focus defaults */
+.fl-tabular,
+table,
+[data-metric] {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fl-accent);
+  outline-offset: 2px;
+}

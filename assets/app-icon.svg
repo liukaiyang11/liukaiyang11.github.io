@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-label="风柳骑士 App Icon">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#172B3A"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#F5F4EF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g transform="translate(12, 12)">
+    <path fill="#F5F4EF" d="M1 4H38L32 12H9ZM9 16H30L24 24H17Z"/>
+    <path fill="#D96C37" d="M17 28H32L24 38Z"/>
+  </g>
+</svg>
