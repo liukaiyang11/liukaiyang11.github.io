@@ -775,6 +775,91 @@ html[data-theme="dark"] .btn-primary:hover {
   background: var(--fl-accent-wash);
 }
 
+/* Integrated Flywheel Architecture Diagram */
+.arch-stage {
+  margin-bottom: 22px;
+  padding: 18px 20px 20px;
+  border-radius: var(--fl-radius-lg);
+  border: 1px solid var(--fl-border);
+  background: var(--fl-bg-surface);
+  box-shadow: var(--fl-shadow-sm);
+}
+
+.arch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.arch-code {
+  font-family: var(--fl-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--fl-text-muted);
+}
+
+.arch-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fl-text-accent);
+}
+
+.arch-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fl-accent);
+}
+
+.arch-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--fl-radius-md);
+  border: 1px solid var(--fl-border-subtle);
+  background: var(--fl-bg-canvas);
+}
+
+.arch-svg-wrap svg {
+  min-width: 740px;
+  display: block;
+}
+
+.arch-beam {
+  stroke-dasharray: 42 360;
+  animation: archFlow 3.4s linear infinite;
+}
+
+.arch-beam-d1 {
+  animation-delay: -1.1s;
+}
+
+.arch-beam-d2 {
+  animation-delay: -2.2s;
+}
+
+.arch-feedback-beam {
+  stroke-dasharray: 72 900;
+  animation: feedbackFlow 4.8s linear infinite;
+}
+
+@keyframes archFlow {
+  from { stroke-dashoffset: 402; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes feedbackFlow {
+  from { stroke-dashoffset: 972; }
+  to { stroke-dashoffset: 0; }
+}
+
 /* Compact Trajectory Strip */
 .trajectory-strip {
   margin-top: 22px;
@@ -1103,7 +1188,9 @@ a.connect-item:hover {
   .ticker-track,
   .svg-pulse-line,
   .svg-wave-line,
-  .svg-pulse-short {
+  .svg-pulse-short,
+  .arch-beam,
+  .arch-feedback-beam {
     animation: none;
   }
 }
