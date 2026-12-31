@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <pattern id="ogGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#172B3A" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="ogGlow" cx="84%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#D96C37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F5F4EF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Paper Background -->
+  <rect width="1200" height="630" fill="#F5F4EF"/>
+  <rect width="1200" height="630" fill="url(#ogGrid)"/>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+
+  <!-- Editorial Frame -->
+  <rect x="36" y="36" width="1128" height="558" rx="12" fill="none" stroke="#172B3A" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="36" y="36" width="8" height="558" rx="4" fill="#D96C37"/>
+
+  <!-- Top Eyebrow & Brand Mark -->
+  <g transform="translate(88, 86)">
+    <rect width="52" height="52" rx="12" fill="#172B3A"/>
+    <g transform="translate(10, 10) scale(0.8)">
+      <path fill="#F5F4EF" d="M1 4H38L32 12H9ZM9 16H30L24 24H17Z"/>
+      <path fill="#D96C37" d="M17 28H32L24 38Z"/>
+    </g>
+    <text x="68" y="23" fill="#172B3A" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700">风柳骑士 · Fengliu</text>
+    <text x="68" y="45" fill="#56616C" font-family="SF Mono, Menlo, monospace" font-size="13" letter-spacing="2">LIUKAIYANG11.GITHUB.IO</text>
+  </g>
+
+  <!-- Main Headline -->
+  <text x="88" y="246" fill="#172B3A" font-family="Songti SC, Noto Serif CJK SC, Georgia, serif" font-size="52" font-weight="700">用 AI 帮企业拿结果，</text>
+  <text x="88" y="316" fill="#D96C37" font-family="Songti SC, Noto Serif CJK SC, Georgia, serif" font-size="52" font-weight="700">把「AI 能力」变成「收入」。</text>
+
+  <!-- Subtitle -->
+  <text x="88" y="376" fill="#56616C" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif" font-size="22">前新华三数通知识库算法 · 前亚康集团 AI 产品经理 · 算法工程师导师</text>
+
+  <!-- 3 Pillar Cards -->
+  <g transform="translate(88, 424)">
+    <rect x="0" y="0" width="320" height="114" rx="8" fill="#FAF9F6" stroke="#172B3A" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="20" y="32" fill="#D96C37" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">01 // FDE DEPLOYMENT</text>
+    <text x="20" y="64" fill="#172B3A" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700">通讯 &amp; 教育 FDE 落地</text>
+    <text x="20" y="92" fill="#56616C" font-family="PingFang SC, sans-serif" font-size="14">FDE 专著 (01–08) · JEV 决策手册</text>
+
+    <rect x="346" y="0" width="320" height="114" rx="8" fill="#FAF9F6" stroke="#172B3A" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="366" y="32" fill="#D96C37" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">02 // AI GROWTH</text>
+    <text x="366" y="64" fill="#172B3A" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700">AI 增长 &amp; AI 外呼</text>
+    <text x="366" y="92" fill="#56616C" font-family="PingFang SC, sans-serif" font-size="14">获客 + 转化闭环 · 真实商业结果</text>
+
+    <rect x="692" y="0" width="320" height="114" rx="8" fill="#FAF9F6" stroke="#172B3A" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="712" y="32" fill="#D96C37" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">03 // GEO &amp; TOOLS</text>
+    <text x="712" y="64" fill="#172B3A" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700">SEO / GEO &amp; 自研工具</text>
+    <text x="712" y="92" fill="#56616C" font-family="PingFang SC, sans-serif" font-size="14">生成式引擎优化 · ChatGPT Exporter</text>
+  </g>
+</svg>

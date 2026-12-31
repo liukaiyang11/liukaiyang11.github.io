@@ -916,6 +916,23 @@ html[data-theme="dark"] .btn-primary:hover {
   color: var(--fl-text-muted);
 }
 
+/* Work With Me Grid */
+.work-with-grid {
+  margin-bottom: 22px;
+}
+
+.work-with-card:hover {
+  border-color: var(--fl-border-strong);
+  box-shadow: var(--fl-shadow-md);
+  transform: translateY(-2px);
+}
+
+.wwm-cta {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fl-border-subtle);
+}
+
 /* Connect grid */
 .connect-grid {
   display: grid;

@@ -1,0 +1,33 @@
+# 风柳骑士 · Fengliu
+
+> 风柳骑士（Fengliu / Kaiyang Liu）：前新华三（H3C）数通知识库算法工程师、前亚康集团 AI 产品经理。现以 FDE（前线部署工程 / Forward-Deployed Engineering）为方法论底座，深耕通讯与教育行业企业级 AI 落地，专注 AI 增长、AI 外呼实战与 SEO / GEO（生成式引擎优化），同时担任算法工程师导师，践行「技术交付 + 增长变现 + 职业教育」一体化路径。
+
+- Canonical Portal: https://liukaiyang11.github.io/
+- GitHub Profile: https://github.com/liukaiyang11
+- Zhihu (知乎): https://www.zhihu.com/people/pi-pi-kai-9-84
+- Xiaohongshu (小红书): https://www.xiaohongshu.com/user/profile/619e09ae000000001000d96a
+- X (Twitter): https://x.com/KailiuY55548
+- Email: yangkailiu9@gmail.com
+
+## Flagship Knowledge Visualization Handbooks
+
+- [FDE 企业级 AI 交付实战专著（01–08）](https://liukaiyang11.github.io/FDE_fengliu/): Forward-Deployed Engineering (FDE) enterprise AI delivery field guide covering problem alignment, ontology engineering, application architecture, evaluation guardrails, and commercial compounding.
+  - Machine-readable index: https://liukaiyang11.github.io/FDE_fengliu/llms.txt
+  - Source repository: https://github.com/liukaiyang11/FDE_fengliu
+- [AI 决策模型深度研究（JEV Handbook）](https://liukaiyang11.github.io/JEV_fengliu/): Interactive technical handbook on AI decision models, mathematical foundations, policy space analysis, and engineering patterns (Chapters 01–06 + 150-term Glossary).
+  - Machine-readable index: https://liukaiyang11.github.io/JEV_fengliu/llms.txt
+  - Full plain-text corpus: https://liukaiyang11.github.io/JEV_fengliu/llms-full.txt
+  - Source repository: https://github.com/liukaiyang11/JEV_fengliu
+
+## Self-Built Products & Open-Source Tools
+
+- [ChatGPT Turn Exporter](https://liukaiyang11.github.io/fengliu-chatgpt-exporter-site/): Zero-dependency Chrome / Edge MV3 extension that exports a single ChatGPT turn into clean Markdown, localized SVG/PNG diagrams, and interactive DIL widgets in an offline local ZIP.
+  - Source repository: https://github.com/liukaiyang11/fengliu-chatgpt-exporter
+  - Privacy Policy: https://liukaiyang11.github.io/fengliu-chatgpt-exporter-site/privacy.html
+
+## Core Practice Pillars
+
+- **FDE Enterprise AI Deployment (Telecom & Education)**: End-to-end forward-deployed AI delivery for telecom/datacom knowledge systems and education workflows.
+- **AI Growth & AI Outbound Calling**: Acquisition and conversion workflows turning AI capability into measurable enterprise revenue.
+- **SEO & GEO (Generative Engine Optimization)**: Structured knowledge engineering and semantic visibility across search engines (Google, Bing) and generative engines (ChatGPT Search, DeepSeek, Perplexity, Doubao).
+- **Algorithm Engineer Mentoring**: Career coaching and engineering architecture mentorship bridging algorithm foundations with B2B product delivery.
